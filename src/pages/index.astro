@@ -1,0 +1,82 @@
+---
+// Página de inicio: línea de tiempo con todas las elecciones.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { resultadoNacional } from '../lib/resultados';
+
+const elecciones = (await getCollection('elecciones'))
+  .map((e) => e.data)
+  .sort((a, b) => b.anio - a.anio);
+
+// Para cada elección, el ganador de la última vuelta.
+const tarjetas = elecciones.map((e) => {
+  const ultima = e.vueltas.at(-1)!;
+  const [ganador] = resultadoNacional(ultima);
+  return { ...e, ganador };
+});
+---
+
+<Base titulo="Inicio">
+  <h1>Elecciones presidenciales de Colombia</h1>
+  <p class="intro">Resultados por departamento y municipio, elección por elección.</p>
+
+  <ol class="linea-tiempo">
+    {tarjetas.map((e) => (
+      <li>
+        <a href={`/elecciones/${e.anio}/`}>
+          <span class="anio">{e.anio}</span>
+          {e.ganador && (
+            <span class="ganador">
+              <span class="punto" style={{ background: e.ganador.candidato.color }} />
+              {e.ganador.candidato.nombre}
+            </span>
+          )}
+          {e.esEjemplo && <span class="etiqueta">ejemplo</span>}
+        </a>
+      </li>
+    ))}
+  </ol>
+</Base>
+
+<style>
+  .intro {
+    color: var(--texto-suave);
+  }
+  .linea-tiempo {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  }
+  .linea-tiempo a {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .linea-tiempo a:hover {
+    border-color: var(--acento);
+  }
+  .anio {
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+  .punto {
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    margin-right: 0.35rem;
+  }
+  .etiqueta {
+    justify-self: start;
+    font-size: 0.75rem;
+    background: #fff3cd;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+  }
+</style>

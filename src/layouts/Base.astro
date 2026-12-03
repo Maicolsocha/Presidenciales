@@ -1,0 +1,56 @@
+---
+// Plantilla común a todas las páginas: <head>, encabezado y pie.
+// Las páginas ponen su contenido donde está <slot />.
+import '../styles/global.css';
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+}
+const { titulo, descripcion = 'Resultados de las elecciones presidenciales de Colombia a través del tiempo.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={descripcion} />
+    <title>{titulo} · Elecciones presidenciales de Colombia</title>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="marca">Elecciones presidenciales de Colombia</a>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      Datos: Registraduría Nacional del Estado Civil. Geometrías: DANE, Marco Geoestadístico Nacional.
+    </footer>
+  </body>
+</html>
+
+<style>
+  header,
+  main,
+  footer {
+    max-width: var(--ancho);
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+  }
+  header {
+    border-bottom: 1px solid var(--borde);
+  }
+  .marca {
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--texto);
+  }
+  footer {
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+    border-top: 1px solid var(--borde);
+    margin-top: 3rem;
+  }
+</style>

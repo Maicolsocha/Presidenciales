@@ -1,0 +1,68 @@
+---
+// Barras horizontales con el resultado de cada candidato.
+import type { ConteoCandidato } from '../lib/tipos';
+import { formatoNumero, formatoPorcentaje } from '../lib/resultados';
+
+interface Props {
+  resultados: ConteoCandidato[];
+}
+const { resultados } = Astro.props;
+---
+
+<ol class="barras">
+  {resultados.map(({ candidato, votos, porcentaje }) => (
+    <li>
+      <div class="fila">
+        <span class="nombre">
+          <span class="punto" style={{ background: candidato.color }} />
+          {candidato.nombre} <small>{candidato.partido}</small>
+        </span>
+        <span class="cifra">
+          <strong>{formatoPorcentaje(porcentaje)}</strong> · {formatoNumero.format(votos)} votos
+        </span>
+      </div>
+      <div class="pista">
+        <div class="barra" style={{ width: `${porcentaje}%`, background: candidato.color }} />
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .barras {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .fila {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+  }
+  small,
+  .cifra {
+    color: var(--texto-suave);
+  }
+  .cifra strong {
+    color: var(--texto);
+  }
+  .punto {
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    margin-right: 0.35rem;
+  }
+  .pista {
+    background: var(--fondo-suave);
+    border-radius: 4px;
+    height: 0.6rem;
+  }
+  .barra {
+    height: 100%;
+    border-radius: 4px;
+  }
+</style>

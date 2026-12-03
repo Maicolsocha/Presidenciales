@@ -1,0 +1,35 @@
+/* Estilos globales: variables de color y tipografía.
+   Cada componente tiene además su propio <style>, que Astro
+   limita automáticamente a ese componente. */
+:root {
+  --texto: #1a202c;
+  --texto-suave: #5a6474;
+  --fondo: #ffffff;
+  --fondo-suave: #f1f3f6;
+  --borde: #e2e6eb;
+  --acento: #1f4e8c;
+  --ancho: 72rem;
+  color-scheme: light;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--acento);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}

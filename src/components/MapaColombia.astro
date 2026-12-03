@@ -1,0 +1,100 @@
+---
+// Mapa coroplético de Colombia (cada territorio pintado según un dato).
+// Funciona igual para departamentos o municipios: solo cambia el GeoJSON.
+//
+// Se dibuja en el servidor con d3-geo → el navegador recibe un <svg> listo,
+// sin JavaScript. Es rápido, accesible y fácil de estilizar con CSS.
+import { geoMercator, geoPath } from 'd3-geo';
+import type { MapaTerritorios } from '../lib/geo';
+
+export interface EstiloTerritorio {
+  color: string;
+  /** 0 a 1. Lo usamos para mostrar qué tan amplia fue la victoria. */
+  intensidad?: number;
+  /** Texto que aparece al pasar el mouse. */
+  etiqueta: string;
+}
+
+interface Props {
+  geo: MapaTerritorios;
+  estilos: Record<string, EstiloTerritorio>;
+  titulo: string;
+  /** Códigos que se dibujan en un recuadro aparte (por defecto San Andrés). */
+  recuadro?: string[];
+}
+
+const { geo, estilos, titulo, recuadro = ['88'] } = Astro.props;
+
+const ANCHO = 600;
+const ALTO = 760;
+
+const principales = geo.features.filter((f) => !recuadro.includes(f.properties.codigo));
+const aparte = geo.features.filter((f) => recuadro.includes(f.properties.codigo));
+
+// Proyección principal: se ajusta sola al tamaño del SVG.
+const proyeccion = geoMercator().fitSize([ANCHO, ALTO], { type: 'FeatureCollection', features: principales });
+const camino = geoPath(proyeccion);
+
+// San Andrés queda muy lejos del continente: lo dibujamos en un recuadro.
+const RECUADRO = { x: 10, y: 10, lado: 90 };
+const proyeccionRecuadro = geoMercator().fitExtent(
+  [[RECUADRO.x + 8, RECUADRO.y + 8], [RECUADRO.x + RECUADRO.lado - 8, RECUADRO.y + RECUADRO.lado - 8]],
+  { type: 'FeatureCollection', features: aparte },
+);
+const caminoRecuadro = geoPath(proyeccionRecuadro);
+
+const SIN_DATOS: EstiloTerritorio = { color: '#d9d9d9', intensidad: 1, etiqueta: 'Sin datos' };
+
+const territorios = [
+  ...principales.map((f) => ({ f, d: camino(f) })),
+  ...aparte.map((f) => ({ f, d: caminoRecuadro(f) })),
+].map(({ f, d }) => {
+  const estilo = estilos[f.properties.codigo] ?? SIN_DATOS;
+  return { codigo: f.properties.codigo, nombre: f.properties.nombre, d: d ?? '', ...estilo };
+});
+---
+
+<figure class="mapa">
+  <svg viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label={titulo}>
+    {aparte.length > 0 && (
+      <rect class="recuadro" x={RECUADRO.x} y={RECUADRO.y} width={RECUADRO.lado} height={RECUADRO.lado} rx="6" />
+    )}
+    {territorios.map((t) => (
+      <path d={t.d} fill={t.color} fill-opacity={t.intensidad ?? 1} data-codigo={t.codigo}>
+        <title>{t.etiqueta}</title>
+      </path>
+    ))}
+  </svg>
+  <figcaption>{titulo}</figcaption>
+</figure>
+
+<style>
+  .mapa {
+    margin: 0;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    max-height: 80vh;
+  }
+  path {
+    stroke: #fff;
+    stroke-width: 0.8;
+    transition: fill-opacity 0.15s;
+  }
+  path:hover {
+    stroke: #111;
+    stroke-width: 1.5;
+    fill-opacity: 1;
+  }
+  .recuadro {
+    fill: none;
+    stroke: #bbb;
+    stroke-dasharray: 3 3;
+  }
+  figcaption {
+    font-size: 0.875rem;
+    color: var(--texto-suave);
+    text-align: center;
+  }
+</style>

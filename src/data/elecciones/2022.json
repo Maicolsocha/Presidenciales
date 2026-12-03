@@ -1,0 +1,748 @@
+{
+  "anio": 2022,
+  "titulo": "Elección presidencial 2022",
+  "resumen": "Datos INVENTADOS para construir el sitio. Se reemplazarán por los datos oficiales de la Registraduría.",
+  "fuente": "Datos de ejemplo (no oficiales)",
+  "esEjemplo": true,
+  "vueltas": [
+    {
+      "numero": 1,
+      "fecha": "2022-05-29",
+      "candidatos": [
+        {
+          "id": "candidato-d",
+          "nombre": "Candidato D",
+          "partido": "Coalición Morada",
+          "color": "#6b46c1"
+        },
+        {
+          "id": "candidata-e",
+          "nombre": "Candidata E",
+          "partido": "Partido Rojo",
+          "color": "#c53030"
+        },
+        {
+          "id": "candidato-f",
+          "nombre": "Candidato F",
+          "partido": "Liga Amarilla",
+          "color": "#b7791f"
+        }
+      ],
+      "departamentos": [
+        {
+          "codigo": "05",
+          "nombre": "Antioquia",
+          "votos": {
+            "candidato-d": 175388,
+            "candidata-e": 113223,
+            "candidato-f": 182156
+          },
+          "votosBlanco": 11166,
+          "votosNulos": 5135
+        },
+        {
+          "codigo": "08",
+          "nombre": "Atlántico",
+          "votos": {
+            "candidato-d": 363339,
+            "candidata-e": 153804,
+            "candidato-f": 319902
+          },
+          "votosBlanco": 3882,
+          "votosNulos": 1573
+        },
+        {
+          "codigo": "11",
+          "nombre": "Bogotá, D.C.",
+          "votos": {
+            "candidato-d": 551459,
+            "candidata-e": 156663,
+            "candidato-f": 165663
+          },
+          "votosBlanco": 6867,
+          "votosNulos": 12330
+        },
+        {
+          "codigo": "13",
+          "nombre": "Bolívar",
+          "votos": {
+            "candidato-d": 432595,
+            "candidata-e": 198654,
+            "candidato-f": 171530
+          },
+          "votosBlanco": 717,
+          "votosNulos": 5658
+        },
+        {
+          "codigo": "15",
+          "nombre": "Boyacá",
+          "votos": {
+            "candidato-d": 125242,
+            "candidata-e": 176733,
+            "candidato-f": 221500
+          },
+          "votosBlanco": 3561,
+          "votosNulos": 432
+        },
+        {
+          "codigo": "17",
+          "nombre": "Caldas",
+          "votos": {
+            "candidato-d": 11284,
+            "candidata-e": 26649,
+            "candidato-f": 22021
+          },
+          "votosBlanco": 1454,
+          "votosNulos": 655
+        },
+        {
+          "codigo": "18",
+          "nombre": "Caquetá",
+          "votos": {
+            "candidato-d": 184445,
+            "candidata-e": 126855,
+            "candidato-f": 168403
+          },
+          "votosBlanco": 13891,
+          "votosNulos": 5545
+        },
+        {
+          "codigo": "19",
+          "nombre": "Cauca",
+          "votos": {
+            "candidato-d": 296934,
+            "candidata-e": 265184,
+            "candidato-f": 323702
+          },
+          "votosBlanco": 4549,
+          "votosNulos": 869
+        },
+        {
+          "codigo": "20",
+          "nombre": "Cesar",
+          "votos": {
+            "candidato-d": 252912,
+            "candidata-e": 195327,
+            "candidato-f": 225684
+          },
+          "votosBlanco": 7823,
+          "votosNulos": 4998
+        },
+        {
+          "codigo": "23",
+          "nombre": "Córdoba",
+          "votos": {
+            "candidato-d": 33953,
+            "candidata-e": 35140,
+            "candidato-f": 60633
+          },
+          "votosBlanco": 1341,
+          "votosNulos": 389
+        },
+        {
+          "codigo": "25",
+          "nombre": "Cundinamarca",
+          "votos": {
+            "candidato-d": 234917,
+            "candidata-e": 194471,
+            "candidato-f": 166539
+          },
+          "votosBlanco": 14942,
+          "votosNulos": 7772
+        },
+        {
+          "codigo": "27",
+          "nombre": "Chocó",
+          "votos": {
+            "candidato-d": 26825,
+            "candidata-e": 15526,
+            "candidato-f": 17638
+          },
+          "votosBlanco": 1634,
+          "votosNulos": 717
+        },
+        {
+          "codigo": "41",
+          "nombre": "Huila",
+          "votos": {
+            "candidato-d": 14361,
+            "candidata-e": 5613,
+            "candidato-f": 10469
+          },
+          "votosBlanco": 390,
+          "votosNulos": 15
+        },
+        {
+          "codigo": "44",
+          "nombre": "La Guajira",
+          "votos": {
+            "candidato-d": 69648,
+            "candidata-e": 69552,
+            "candidato-f": 36240
+          },
+          "votosBlanco": 4513,
+          "votosNulos": 2141
+        },
+        {
+          "codigo": "47",
+          "nombre": "Magdalena",
+          "votos": {
+            "candidato-d": 121602,
+            "candidata-e": 95919,
+            "candidato-f": 88616
+          },
+          "votosBlanco": 8096,
+          "votosNulos": 3995
+        },
+        {
+          "codigo": "50",
+          "nombre": "Meta",
+          "votos": {
+            "candidato-d": 163161,
+            "candidata-e": 238406,
+            "candidato-f": 228813
+          },
+          "votosBlanco": 15377,
+          "votosNulos": 7193
+        },
+        {
+          "codigo": "52",
+          "nombre": "Nariño",
+          "votos": {
+            "candidato-d": 342075,
+            "candidata-e": 202001,
+            "candidato-f": 349241
+          },
+          "votosBlanco": 8692,
+          "votosNulos": 11577
+        },
+        {
+          "codigo": "54",
+          "nombre": "Norte de Santander",
+          "votos": {
+            "candidato-d": 59284,
+            "candidata-e": 49614,
+            "candidato-f": 57765
+          },
+          "votosBlanco": 2335,
+          "votosNulos": 1989
+        },
+        {
+          "codigo": "63",
+          "nombre": "Quindio",
+          "votos": {
+            "candidato-d": 191532,
+            "candidata-e": 297354,
+            "candidato-f": 277055
+          },
+          "votosBlanco": 537,
+          "votosNulos": 6635
+        },
+        {
+          "codigo": "66",
+          "nombre": "Risaralda",
+          "votos": {
+            "candidato-d": 214424,
+            "candidata-e": 266754,
+            "candidato-f": 269533
+          },
+          "votosBlanco": 18319,
+          "votosNulos": 2336
+        },
+        {
+          "codigo": "68",
+          "nombre": "Santander",
+          "votos": {
+            "candidato-d": 175036,
+            "candidata-e": 158067,
+            "candidato-f": 193122
+          },
+          "votosBlanco": 11857,
+          "votosNulos": 4086
+        },
+        {
+          "codigo": "70",
+          "nombre": "Sucre",
+          "votos": {
+            "candidato-d": 124467,
+            "candidata-e": 84789,
+            "candidato-f": 156162
+          },
+          "votosBlanco": 8459,
+          "votosNulos": 1630
+        },
+        {
+          "codigo": "73",
+          "nombre": "Tolima",
+          "votos": {
+            "candidato-d": 75799,
+            "candidata-e": 70630,
+            "candidato-f": 102687
+          },
+          "votosBlanco": 4248,
+          "votosNulos": 1182
+        },
+        {
+          "codigo": "76",
+          "nombre": "Valle del Cauca",
+          "votos": {
+            "candidato-d": 182585,
+            "candidata-e": 195592,
+            "candidato-f": 182057
+          },
+          "votosBlanco": 2714,
+          "votosNulos": 1754
+        },
+        {
+          "codigo": "81",
+          "nombre": "Arauca",
+          "votos": {
+            "candidato-d": 29218,
+            "candidata-e": 43078,
+            "candidato-f": 54178
+          },
+          "votosBlanco": 2444,
+          "votosNulos": 738
+        },
+        {
+          "codigo": "85",
+          "nombre": "Casanare",
+          "votos": {
+            "candidato-d": 147095,
+            "candidata-e": 89670,
+            "candidato-f": 95823
+          },
+          "votosBlanco": 530,
+          "votosNulos": 2375
+        },
+        {
+          "codigo": "86",
+          "nombre": "Putumayo",
+          "votos": {
+            "candidato-d": 69108,
+            "candidata-e": 164941,
+            "candidato-f": 124225
+          },
+          "votosBlanco": 4917,
+          "votosNulos": 535
+        },
+        {
+          "codigo": "88",
+          "nombre": "Archipiélago de San Andrés, Providencia y Santa Catalina",
+          "votos": {
+            "candidato-d": 278725,
+            "candidata-e": 292900,
+            "candidato-f": 204610
+          },
+          "votosBlanco": 4725,
+          "votosNulos": 5093
+        },
+        {
+          "codigo": "91",
+          "nombre": "Amazonas",
+          "votos": {
+            "candidato-d": 63826,
+            "candidata-e": 61748,
+            "candidato-f": 74116
+          },
+          "votosBlanco": 4701,
+          "votosNulos": 1475
+        },
+        {
+          "codigo": "94",
+          "nombre": "Guainía",
+          "votos": {
+            "candidato-d": 338244,
+            "candidata-e": 144519,
+            "candidato-f": 317484
+          },
+          "votosBlanco": 17677,
+          "votosNulos": 10696
+        },
+        {
+          "codigo": "95",
+          "nombre": "Guaviare",
+          "votos": {
+            "candidato-d": 217837,
+            "candidata-e": 101523,
+            "candidato-f": 222581
+          },
+          "votosBlanco": 609,
+          "votosNulos": 839
+        },
+        {
+          "codigo": "97",
+          "nombre": "Vaupés",
+          "votos": {
+            "candidato-d": 101632,
+            "candidata-e": 105355,
+            "candidato-f": 89962
+          },
+          "votosBlanco": 4870,
+          "votosNulos": 1066
+        },
+        {
+          "codigo": "99",
+          "nombre": "Vichada",
+          "votos": {
+            "candidato-d": 201759,
+            "candidata-e": 90991,
+            "candidato-f": 208377
+          },
+          "votosBlanco": 10269,
+          "votosNulos": 4372
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "fecha": "2022-06-19",
+      "candidatos": [
+        {
+          "id": "candidato-d",
+          "nombre": "Candidato D",
+          "partido": "Coalición Morada",
+          "color": "#6b46c1"
+        },
+        {
+          "id": "candidata-e",
+          "nombre": "Candidata E",
+          "partido": "Partido Rojo",
+          "color": "#c53030"
+        }
+      ],
+      "departamentos": [
+        {
+          "codigo": "05",
+          "nombre": "Antioquia",
+          "votos": {
+            "candidato-d": 568328,
+            "candidata-e": 307617
+          },
+          "votosBlanco": 19309,
+          "votosNulos": 6763
+        },
+        {
+          "codigo": "08",
+          "nombre": "Atlántico",
+          "votos": {
+            "candidato-d": 287857,
+            "candidata-e": 284860
+          },
+          "votosBlanco": 782,
+          "votosNulos": 6067
+        },
+        {
+          "codigo": "11",
+          "nombre": "Bogotá, D.C.",
+          "votos": {
+            "candidato-d": 486663,
+            "candidata-e": 416193
+          },
+          "votosBlanco": 15359,
+          "votosNulos": 2957
+        },
+        {
+          "codigo": "13",
+          "nombre": "Bolívar",
+          "votos": {
+            "candidato-d": 316925,
+            "candidata-e": 270137
+          },
+          "votosBlanco": 398,
+          "votosNulos": 7598
+        },
+        {
+          "codigo": "15",
+          "nombre": "Boyacá",
+          "votos": {
+            "candidato-d": 411561,
+            "candidata-e": 195979
+          },
+          "votosBlanco": 13566,
+          "votosNulos": 8551
+        },
+        {
+          "codigo": "17",
+          "nombre": "Caldas",
+          "votos": {
+            "candidato-d": 346673,
+            "candidata-e": 187218
+          },
+          "votosBlanco": 3876,
+          "votosNulos": 3577
+        },
+        {
+          "codigo": "18",
+          "nombre": "Caquetá",
+          "votos": {
+            "candidato-d": 116970,
+            "candidata-e": 292228
+          },
+          "votosBlanco": 9586,
+          "votosNulos": 5158
+        },
+        {
+          "codigo": "19",
+          "nombre": "Cauca",
+          "votos": {
+            "candidato-d": 38496,
+            "candidata-e": 58096
+          },
+          "votosBlanco": 1224,
+          "votosNulos": 460
+        },
+        {
+          "codigo": "20",
+          "nombre": "Cesar",
+          "votos": {
+            "candidato-d": 100562,
+            "candidata-e": 180387
+          },
+          "votosBlanco": 3642,
+          "votosNulos": 2677
+        },
+        {
+          "codigo": "23",
+          "nombre": "Córdoba",
+          "votos": {
+            "candidato-d": 253607,
+            "candidata-e": 220037
+          },
+          "votosBlanco": 8852,
+          "votosNulos": 6379
+        },
+        {
+          "codigo": "25",
+          "nombre": "Cundinamarca",
+          "votos": {
+            "candidato-d": 350336,
+            "candidata-e": 520370
+          },
+          "votosBlanco": 25625,
+          "votosNulos": 8471
+        },
+        {
+          "codigo": "27",
+          "nombre": "Chocó",
+          "votos": {
+            "candidato-d": 278319,
+            "candidata-e": 105742
+          },
+          "votosBlanco": 3301,
+          "votosNulos": 163
+        },
+        {
+          "codigo": "41",
+          "nombre": "Huila",
+          "votos": {
+            "candidato-d": 336028,
+            "candidata-e": 440573
+          },
+          "votosBlanco": 15526,
+          "votosNulos": 2580
+        },
+        {
+          "codigo": "44",
+          "nombre": "La Guajira",
+          "votos": {
+            "candidato-d": 77859,
+            "candidata-e": 187136
+          },
+          "votosBlanco": 2441,
+          "votosNulos": 2483
+        },
+        {
+          "codigo": "47",
+          "nombre": "Magdalena",
+          "votos": {
+            "candidato-d": 152891,
+            "candidata-e": 547237
+          },
+          "votosBlanco": 19140,
+          "votosNulos": 8069
+        },
+        {
+          "codigo": "50",
+          "nombre": "Meta",
+          "votos": {
+            "candidato-d": 383294,
+            "candidata-e": 495049
+          },
+          "votosBlanco": 1021,
+          "votosNulos": 12954
+        },
+        {
+          "codigo": "52",
+          "nombre": "Nariño",
+          "votos": {
+            "candidato-d": 184908,
+            "candidata-e": 264089
+          },
+          "votosBlanco": 11253,
+          "votosNulos": 4767
+        },
+        {
+          "codigo": "54",
+          "nombre": "Norte de Santander",
+          "votos": {
+            "candidato-d": 312857,
+            "candidata-e": 418811
+          },
+          "votosBlanco": 13538,
+          "votosNulos": 8224
+        },
+        {
+          "codigo": "63",
+          "nombre": "Quindio",
+          "votos": {
+            "candidato-d": 45039,
+            "candidata-e": 54068
+          },
+          "votosBlanco": 2290,
+          "votosNulos": 1005
+        },
+        {
+          "codigo": "66",
+          "nombre": "Risaralda",
+          "votos": {
+            "candidato-d": 159282,
+            "candidata-e": 428990
+          },
+          "votosBlanco": 17615,
+          "votosNulos": 5456
+        },
+        {
+          "codigo": "68",
+          "nombre": "Santander",
+          "votos": {
+            "candidato-d": 186804,
+            "candidata-e": 482702
+          },
+          "votosBlanco": 3206,
+          "votosNulos": 3454
+        },
+        {
+          "codigo": "70",
+          "nombre": "Sucre",
+          "votos": {
+            "candidato-d": 314267,
+            "candidata-e": 332976
+          },
+          "votosBlanco": 19126,
+          "votosNulos": 4348
+        },
+        {
+          "codigo": "73",
+          "nombre": "Tolima",
+          "votos": {
+            "candidato-d": 364068,
+            "candidata-e": 152368
+          },
+          "votosBlanco": 2652,
+          "votosNulos": 1428
+        },
+        {
+          "codigo": "76",
+          "nombre": "Valle del Cauca",
+          "votos": {
+            "candidato-d": 254954,
+            "candidata-e": 519143
+          },
+          "votosBlanco": 12570,
+          "votosNulos": 1494
+        },
+        {
+          "codigo": "81",
+          "nombre": "Arauca",
+          "votos": {
+            "candidato-d": 324787,
+            "candidata-e": 125882
+          },
+          "votosBlanco": 7325,
+          "votosNulos": 5535
+        },
+        {
+          "codigo": "85",
+          "nombre": "Casanare",
+          "votos": {
+            "candidato-d": 239443,
+            "candidata-e": 171745
+          },
+          "votosBlanco": 7838,
+          "votosNulos": 2687
+        },
+        {
+          "codigo": "86",
+          "nombre": "Putumayo",
+          "votos": {
+            "candidato-d": 106740,
+            "candidata-e": 30202
+          },
+          "votosBlanco": 3750,
+          "votosNulos": 1479
+        },
+        {
+          "codigo": "88",
+          "nombre": "Archipiélago de San Andrés, Providencia y Santa Catalina",
+          "votos": {
+            "candidato-d": 407790,
+            "candidata-e": 413126
+          },
+          "votosBlanco": 20716,
+          "votosNulos": 3388
+        },
+        {
+          "codigo": "91",
+          "nombre": "Amazonas",
+          "votos": {
+            "candidato-d": 450919,
+            "candidata-e": 177263
+          },
+          "votosBlanco": 2303,
+          "votosNulos": 840
+        },
+        {
+          "codigo": "94",
+          "nombre": "Guainía",
+          "votos": {
+            "candidato-d": 47990,
+            "candidata-e": 24676
+          },
+          "votosBlanco": 483,
+          "votosNulos": 394
+        },
+        {
+          "codigo": "95",
+          "nombre": "Guaviare",
+          "votos": {
+            "candidato-d": 304243,
+            "candidata-e": 304757
+          },
+          "votosBlanco": 13081,
+          "votosNulos": 6854
+        },
+        {
+          "codigo": "97",
+          "nombre": "Vaupés",
+          "votos": {
+            "candidato-d": 447788,
+            "candidata-e": 184914
+          },
+          "votosBlanco": 5272,
+          "votosNulos": 5189
+        },
+        {
+          "codigo": "99",
+          "nombre": "Vichada",
+          "votos": {
+            "candidato-d": 214133,
+            "candidata-e": 169658
+          },
+          "votosBlanco": 6343,
+          "votosNulos": 5060
+        }
+      ]
+    }
+  ]
+}

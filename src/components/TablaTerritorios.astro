@@ -1,0 +1,79 @@
+---
+// Tabla con el ganador en cada territorio. Usa <details> para que
+// se pueda abrir/cerrar sin escribir JavaScript.
+import type { Candidato, ResultadoTerritorial } from '../lib/tipos';
+import { formatoNumero, formatoPorcentaje, ganador, votosValidos } from '../lib/resultados';
+
+interface Props {
+  candidatos: Candidato[];
+  territorios: ResultadoTerritorial[];
+  titulo: string;
+}
+const { candidatos, territorios, titulo } = Astro.props;
+
+const filas = [...territorios]
+  .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
+  .map((t) => ({ t, g: ganador(candidatos, t), validos: votosValidos(t) }));
+---
+
+<details>
+  <summary>{titulo}</summary>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Territorio</th><th>Ganador</th><th>%</th><th>Votos válidos</th></tr>
+      </thead>
+      <tbody>
+        {filas.map(({ t, g, validos }) => (
+          <tr>
+            <td>{t.nombre}</td>
+            <td>
+              {g ? (
+                <>
+                  <span class="punto" style={{ background: g.candidato.color }} />
+                  {g.candidato.nombre}
+                </>
+              ) : '—'}
+            </td>
+            <td>{g ? formatoPorcentaje(g.porcentaje) : '—'}</td>
+            <td>{formatoNumero.format(validos)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<style>
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.5rem 0;
+  }
+  .scroll {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.4rem 0.6rem;
+    border-bottom: 1px solid var(--borde);
+  }
+  td:nth-child(n + 3),
+  th:nth-child(n + 3) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .punto {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    margin-right: 0.35rem;
+  }
+</style>
