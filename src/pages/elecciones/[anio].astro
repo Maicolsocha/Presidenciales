@@ -1,122 +1,21 @@
 ---
-// Ruta dinámica: genera UNA página por cada JSON en src/data/elecciones/.
-// Ej.: 2018.json → /elecciones/2018/
 import type { GetStaticPaths } from 'astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import MapaColombia, { type EstiloTerritorio } from '../../components/MapaColombia.astro';
-import BarrasResultado from '../../components/BarrasResultado.astro';
-import TablaTerritorios from '../../components/TablaTerritorios.astro';
-import { departamentos } from '../../lib/geo';
-import { formatoFecha, formatoPorcentaje, ganador, resultadoNacional } from '../../lib/resultados';
-import type { Vuelta } from '../../lib/tipos';
+import { getCollection } from 'astro:content';
+import PaginaEleccion from '../../components/PaginaEleccion.astro';
+import { prepararEdicion } from '../../lib/resultados';
 
 export const getStaticPaths = (async () => {
   const elecciones = await getCollection('elecciones');
-  return elecciones.map((entrada) => ({
-    params: { anio: String(entrada.data.anio) },
-    props: { entrada },
+  const anios = elecciones.map(({ data }) => data.anio).sort((a, b) => a - b);
+  return elecciones.map(({ data }) => ({
+    params: { anio: String(data.anio) },
+    props: { eleccion: prepararEdicion(data), anios },
   }));
 }) satisfies GetStaticPaths;
 
 interface Props {
-  entrada: CollectionEntry<'elecciones'>;
+  eleccion: ReturnType<typeof prepararEdicion>;
+  anios: number[];
 }
-const { entrada } = Astro.props;
-const eleccion = entrada.data;
-
-/** Color de cada departamento: color del ganador, más intenso si ganó con más margen. */
-function estilosPorDepartamento(vuelta: Vuelta): Record<string, EstiloTerritorio> {
-  const estilos: Record<string, EstiloTerritorio> = {};
-  for (const t of vuelta.departamentos) {
-    const g = ganador(vuelta.candidatos, t);
-    if (!g) continue;
-    // 30 % → claro, 70 % o más → color pleno.
-    const intensidad = Math.min(1, Math.max(0.35, (g.porcentaje - 30) / 40 + 0.35));
-    estilos[t.codigo] = {
-      color: g.candidato.color,
-      intensidad,
-      etiqueta: `${t.nombre}: ${g.candidato.nombre} (${formatoPorcentaje(g.porcentaje)})`,
-    };
-  }
-  return estilos;
-}
-
-const vueltas = eleccion.vueltas.map((vuelta) => ({
-  vuelta,
-  nacional: resultadoNacional(vuelta),
-  estilos: estilosPorDepartamento(vuelta),
-}));
 ---
-
-<Base titulo={eleccion.titulo} descripcion={eleccion.resumen}>
-  <p><a href="/">← Todas las elecciones</a></p>
-  <h1>{eleccion.titulo}</h1>
-
-  {eleccion.esEjemplo && (
-    <p class="aviso">
-      Estos datos son de ejemplo e inventados. Se reemplazarán con los resultados oficiales de la Registraduría.
-    </p>
-  )}
-
-  {vueltas.map(({ vuelta, nacional, estilos }) => (
-    <section>
-      <h2>
-        {eleccion.vueltas.length > 1 ? `${vuelta.numero}.ª vuelta` : 'Resultado'}
-        <small>{formatoFecha.format(vuelta.fecha)}</small>
-      </h2>
-      <div class="rejilla">
-        <div>
-          <h3>Total nacional</h3>
-          <BarrasResultado resultados={nacional} />
-          <TablaTerritorios
-            candidatos={vuelta.candidatos}
-            territorios={vuelta.departamentos}
-            titulo="Ver resultados por departamento"
-          />
-        </div>
-        <MapaColombia
-          geo={departamentos}
-          estilos={estilos}
-          titulo="Ganador por departamento (color más intenso = victoria más amplia)"
-        />
-      </div>
-    </section>
-  ))}
-
-  <p class="fuente">Fuente: {eleccion.fuente}</p>
-</Base>
-
-<style>
-  h2 small {
-    font-size: 0.9rem;
-    font-weight: 400;
-    color: var(--texto-suave);
-    margin-left: 0.5rem;
-  }
-  section {
-    padding: 1.5rem 0;
-    border-top: 1px solid var(--borde);
-  }
-  .rejilla {
-    display: grid;
-    gap: 2rem;
-    grid-template-columns: 1fr;
-  }
-  @media (min-width: 52rem) {
-    .rejilla {
-      grid-template-columns: 1fr 1fr;
-      align-items: start;
-    }
-  }
-  .aviso {
-    background: #fff3cd;
-    border: 1px solid #f0d78c;
-    padding: 0.75rem 1rem;
-    border-radius: 6px;
-  }
-  .fuente {
-    font-size: 0.85rem;
-    color: var(--texto-suave);
-  }
-</style>
+<PaginaEleccion {...Astro.props} />

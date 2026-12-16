@@ -1,0 +1,167 @@
+---
+import Base from '../layouts/Base.astro';
+import ResultadosNacionales from './ResultadosNacionales.astro';
+import MapaColombia from './MapaColombia.astro';
+import TablaTerritorios from './TablaTerritorios.astro';
+import { departamentos } from '../lib/geo';
+import { formatoFecha, formatoPorcentaje, type prepararEdicion } from '../lib/resultados';
+
+
+interface Props {
+  eleccion: ReturnType<typeof prepararEdicion>;
+  anios: number[];
+}
+const { eleccion, anios } = Astro.props;
+const { vueltas } = eleccion;
+---
+<Base titulo={eleccion.titulo} descripcion={eleccion.resumen}>
+  <h1>Colombia decide</h1>
+  {vueltas.map((vuelta, indice) => {
+    const { resultados, blanco, filas } = vuelta;
+    const nombre = vuelta.numero === 2 ? 'Segunda vuelta' : 'Primera vuelta';
+    const estilos = Object.fromEntries(filas.map(({ t, g, margen, empate }) => [
+      t.codigo,
+      g ? {
+        color: g.candidato.color,
+        // Una ventaja de 40 puntos alcanza el tono pleno sin ocultar las victorias estrechas.
+        intensidad: .35 + .65 * Math.min(1, margen / 40),
+        etiqueta: `${t.nombre}: ${g.candidato.nombre} (${formatoPorcentaje(g.porcentaje)})`,
+      } : { color: '#d9d9d9', etiqueta: `${t.nombre}: ${empate ? 'Empate' : 'Sin datos'}` },
+    ]));
+    return (
+      <section id={`vuelta-${vuelta.numero}`}>
+        <div class="portada" id={indice === 0 ? 'resultados' : undefined}>
+          <div class="grabado">
+            <img src="/imagenes/urna.webp" width="1254" height="1254" alt="" />
+            <span>{eleccion.anio}</span>
+          </div>
+          <div class="conteo">
+            <div class="fecha">
+              <h2 class="sello">{nombre}</h2>
+              <em>{formatoFecha.format(vuelta.fecha)}</em>
+            </div>
+            <div class="rubrica">
+              <b>Resultados nacionales</b>
+              {eleccion.esEjemplo && <em>Datos ficticios</em>}
+            </div>
+            <ResultadosNacionales resultados={resultados} blanco={blanco} esEjemplo={eleccion.esEjemplo} />
+            <nav class="acciones" aria-label={nombre}>
+              <a class="sello" href={`#tabla-${vuelta.numero}`}>Ver tabla »</a>
+              {vueltas.length > 1 && (
+                <a href={indice === 0 ? '#vuelta-1' : '#vuelta-2'}>
+                  {indice === 0 ? 'Primera vuelta ↓' : 'Segunda vuelta ↑'}
+                </a>
+              )}
+            </nav>
+          </div>
+        </div>
+        {indice === 0 && (
+          <nav id="hemeroteca" aria-label="Hemeroteca electoral">
+            <b>Hemeroteca electoral</b>
+            {anios.map((anio) => (
+              <a href={`/elecciones/${anio}/`} aria-current={anio === eleccion.anio ? 'page' : undefined}>{anio}</a>
+            ))}
+          </nav>
+        )}
+        <div class="territorios" id={indice === 0 ? 'mapa' : undefined}>
+          <MapaColombia geo={departamentos} estilos={estilos} titulo="Ganador por departamento · A mayor intensidad, mayor margen de victoria" />
+          <div id={indice === 0 ? 'tabla' : undefined}>
+            <h2>Por departamento</h2>
+            <p>{nombre} · {eleccion.anio}{eleccion.esEjemplo && ' · Datos ficticios'}</p>
+            <TablaTerritorios filas={filas} numero={vuelta.numero} />
+          </div>
+        </div>
+      </section>
+    );
+  })}
+  <p class="fuente">Fuente: {eleccion.fuente}{eleccion.esEjemplo && ' · Retratos ficticios'}</p>
+</Base>
+
+<style>
+  h1 {
+    font: 900 min(12.1vw, 11.58rem)/1.13 var(--titular);
+    text-align: center;
+    letter-spacing: -.05em;
+    padding-bottom: .1em;
+    border-bottom: 2px solid;
+  }
+  .portada, .territorios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2%;
+    padding: 1rem 0;
+  }
+  .grabado {
+    position: relative;
+    container-type: inline-size;
+    min-height: min(35vw, 34rem);
+    mix-blend-mode: multiply;
+  }
+  .grabado img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+  }
+  .grabado span {
+    position: absolute;
+    left: 4%;
+    top: 2%;
+    color: #bf1715;
+    font: italic bold 26cqw/1 Georgia, serif;
+    letter-spacing: -.07em;
+    transform: rotate(-12deg);
+    mix-blend-mode: multiply;
+  }
+  .conteo { container-type: inline-size; }
+  .fecha, .rubrica, .acciones, #hemeroteca {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .fecha {
+    font-size: 4.1cqw;
+    font-weight: bold;
+    border-bottom: 3px double;
+    padding-bottom: 1.6cqw;
+  }
+  .fecha h2, .rubrica b, #hemeroteca b {
+    text-transform: uppercase;
+    letter-spacing: .11em;
+    font-size: 1em;
+  }
+  .rubrica { font-size: 3.6cqw; padding: 1.5cqw 0; }
+  .rubrica em { background: #eec2a6; padding: 0 .4em; }
+  .acciones {
+    justify-content: center;
+    gap: 6cqw;
+    padding-top: 2cqw;
+    font-size: max(.95rem, 3.8cqw);
+    font-weight: bold;
+  }
+  .acciones .sello { background: var(--texto); }
+  #hemeroteca {
+    border-block: 4px double;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: .6rem 0;
+    gap: .6rem 3vw;
+  }
+  #hemeroteca a {
+    font-size: 1.6rem;
+    font-weight: bold;
+    padding: .1em .55em;
+  }
+  [aria-current] { background: var(--acento); color: var(--fondo); }
+  .territorios { padding: 2rem 0; border-bottom: 3px double; }
+  .territorios > div { min-width: 0; }
+  .territorios h2 { font: 900 clamp(2rem, 4vw, 4rem)/1.2 var(--titular); }
+  .territorios p, .fuente { margin: 1rem 0; font-style: italic; }
+  @media (max-width: 760px) {
+    .portada, .territorios { grid-template-columns: 100%; gap: 1rem; }
+    .grabado { height: 67vw; }
+    .grabado span { font-size: 22cqw; }
+    #hemeroteca b { width: 100%; text-align: center; }
+  }
+</style>

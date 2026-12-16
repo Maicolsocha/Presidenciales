@@ -1,6 +1,6 @@
 // Funciones puras para calcular resultados. No dependen de Astro,
 // así que son fáciles de probar y reutilizar en cualquier componente.
-import type { Candidato, ConteoCandidato, ResultadoTerritorial, Vuelta } from './tipos';
+import type { Candidato, ConteoCandidato, Eleccion, ResultadoTerritorial, Vuelta } from './tipos';
 
 /** Suma los votos de varios territorios (ej. todos los departamentos = total nacional). */
 export function sumarTerritorios(territorios: ResultadoTerritorial[]): Omit<ResultadoTerritorial, 'codigo' | 'nombre'> {
@@ -34,9 +34,31 @@ export function conteo(
     .sort((a, b) => b.votos - a.votos);
 }
 
-/** Total nacional de una vuelta, ya ordenado. */
-export function resultadoNacional(vuelta: Vuelta): ConteoCandidato[] {
-  return conteo(vuelta.candidatos, sumarTerritorios(vuelta.departamentos));
+/** Usa la misma base de votos válidos para el voto en blanco y los candidatos. */
+export function resumenVuelta(vuelta: Vuelta) {
+  const total = sumarTerritorios(vuelta.departamentos);
+  const validos = votosValidos(total);
+  const filas = [...vuelta.departamentos]
+    .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
+    .map((t) => {
+      const [primero, segundo] = conteo(vuelta.candidatos, t);
+      const margen = primero.porcentaje - (segundo?.porcentaje ?? 0);
+      const g = margen > 0 ? primero : undefined;
+      return { t, g, margen, validos: votosValidos(t), empate: !g && primero.votos > 0 };
+    });
+  return {
+    resultados: conteo(vuelta.candidatos, total),
+    blanco: { votos: total.votosBlanco, porcentaje: validos ? total.votosBlanco / validos * 100 : 0 },
+    filas,
+  };
+}
+
+/** La portada y el archivo comparten el orden de lectura y los mismos cálculos. */
+export function prepararEdicion(eleccion: Eleccion) {
+  const vueltas = [...eleccion.vueltas]
+    .sort((a, b) => b.numero - a.numero)
+    .map((vuelta) => ({ numero: vuelta.numero, fecha: vuelta.fecha, ...resumenVuelta(vuelta) }));
+  return { ...eleccion, vueltas };
 }
 
 /** Candidato con más votos en un territorio (o undefined si no hay votos). */
@@ -46,5 +68,5 @@ export function ganador(candidatos: Candidato[], r: ResultadoTerritorial): Conte
 }
 
 export const formatoNumero = new Intl.NumberFormat('es-CO');
-export const formatoPorcentaje = (n: number) => `${n.toLocaleString('es-CO', { maximumFractionDigits: 1 })} %`;
+export const formatoPorcentaje = (n: number) => `${n.toLocaleString('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %`;
 export const formatoFecha = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long', timeZone: 'UTC' });

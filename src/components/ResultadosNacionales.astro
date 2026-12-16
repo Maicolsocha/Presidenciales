@@ -1,0 +1,78 @@
+---
+import type { ConteoCandidato } from '../lib/tipos';
+import { formatoNumero, formatoPorcentaje } from '../lib/resultados';
+
+interface Props {
+  resultados: ConteoCandidato[];
+  blanco: { votos: number; porcentaje: number };
+  esEjemplo: boolean;
+}
+const { resultados, blanco, esEjemplo } = Astro.props;
+// Los grabados pertenecen exclusivamente a las candidaturas de ejemplo.
+const retratos = new Set(['candidata-a', 'candidato-b', 'candidata-c', 'candidato-d', 'candidata-e', 'candidato-f']);
+---
+<ol>
+  {resultados.map(({ candidato, votos, porcentaje }) => (
+    <li style={{ '--partido': candidato.color }}>
+      {esEjemplo && retratos.has(candidato.id) && (
+        <img src={`/imagenes/${candidato.id}.webp`} alt="" width="320" height="320" />
+      )}
+      <div>
+        <h3>{candidato.nombre}</h3>
+        <small>{candidato.partido}</small>
+        <em>{formatoNumero.format(votos)} votos</em>
+      </div>
+      <strong>{formatoPorcentaje(porcentaje)}</strong>
+    </li>
+  ))}
+  <li class="blanco">
+    <div>
+      <h3>En blanco</h3>
+      <em>{formatoNumero.format(blanco.votos)} votos</em>
+    </div>
+    <strong>{formatoPorcentaje(blanco.porcentaje)}</strong>
+  </li>
+</ol>
+
+<style>
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    container-type: inline-size;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 2cqw;
+    padding: 1.6cqw 0;
+    border-top: 1px solid var(--borde);
+  }
+  img {
+    width: 19%;
+    height: auto;
+    mix-blend-mode: multiply;
+  }
+  h3 {
+    font: 900 5.2cqw/1.15 var(--titular);
+    letter-spacing: -.035em;
+  }
+  small, em {
+    display: block;
+    margin-top: .2em;
+    font-size: max(.78rem, 3cqw);
+  }
+  small { color: var(--texto-suave); }
+  strong {
+    margin-left: auto;
+    white-space: nowrap;
+    font-size: 10cqw;
+    letter-spacing: -.055em;
+    color: color-mix(in srgb, var(--partido, var(--texto)) 76%, black);
+  }
+  .blanco {
+    padding-left: 21%;
+    border-bottom: 1px solid;
+  }
+  .blanco strong { font-size: 8cqw; }
+</style>

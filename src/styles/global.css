@@ -1,35 +1,43 @@
-/* Estilos globales: variables de color y tipografía.
-   Cada componente tiene además su propio <style>, que Astro
-   limita automáticamente a ese componente. */
 :root {
-  --texto: #1a202c;
-  --texto-suave: #5a6474;
-  --fondo: #ffffff;
-  --fondo-suave: #f1f3f6;
-  --borde: #e2e6eb;
-  --acento: #1f4e8c;
-  --ancho: 72rem;
-  color-scheme: light;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.5;
+  --texto: #1b120d;
+  --texto-suave: #564338;
+  --fondo: #faecd4;
+  --borde: #877360;
+  --acento: #931e17;
+  --titular: 'Playfair Display', Georgia, serif;
+  font-family: Georgia, 'Times New Roman', serif;
   color: var(--texto);
   background: var(--fondo);
+  scroll-padding-top: 1rem;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
-  margin: 0;
+  width: min(94%, 90rem);
+  margin: auto;
 }
 
-a {
-  color: var(--acento);
+/* El grano de la impresión se repite sin descargar una textura de página completa. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: .14;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' width='170' height='170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='papel'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23papel)' opacity='1' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
 }
 
-h1,
-h2,
-h3 {
-  line-height: 1.2;
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #13589c; outline-offset: 4px; }
+.sello {
+  display: inline-block;
+  color: var(--fondo);
+  background: var(--acento);
+  padding: .35em .7em;
+  font-weight: bold;
 }
+h1, h2, h3, p { margin: 0; }

@@ -24,7 +24,11 @@ El dueño del proyecto, Maicol, **está aprendiendo** mientras lo construye
 ## Estado actual
 
 - Sitio en **Astro + TypeScript**, 100 % estático (`output: 'static'`).
-- Páginas: `/` (línea de tiempo) y `/elecciones/[anio]/` (una por elección).
+- La Urna usa una portada de periódico. En el inicio aparece la última elección
+  disponible y la hemeroteca enlaza a `/elecciones/[anio]/` por año.
+- Las fuentes se sirven localmente con Fontsource. En `public/imagenes/` están el
+  grabado de la urna y los retratos ficticios identificados por candidato.
+  Mostrar estos retratos solo en elecciones con `esEjemplo: true`.
 - Datos de **2018 y 2022 INVENTADOS** (`"esEjemplo": true`) para construir la
   interfaz. Los nombres de candidatos son ficticios ("Candidato D"). No los
   presentes como reales ni inventes datos "reales".
@@ -60,7 +64,8 @@ src/
 │   └── geo.ts                 ← carga del GeoJSON
 ├── components/                ← solo dibujan: reciben props ya calculadas
 │   ├── MapaColombia.astro     ← mapa SVG coroplético hecho al compilar (d3-geo)
-│   ├── BarrasResultado.astro
+│   ├── PaginaEleccion.astro   ← portada compartida por el inicio y el archivo
+│   ├── ResultadosNacionales.astro
 │   └── TablaTerritorios.astro
 ├── layouts/Base.astro         ← <head>, encabezado y pie
 ├── pages/
@@ -160,7 +165,7 @@ tabla de rutas, o añadir un framework de interfaz o una dependencia grande.
 ## Hoja de ruta
 
 - **Fase 0, fundamentos:** Tailwind + tokens, modo oscuro, i18n (es/en) y tabla
-  de rutas, mover `elecciones/[anio].astro` a `PaginaEleccion.astro`, Vitest con
+  de rutas, Vitest con
   una primera prueba de `conteo()`, `wrangler.jsonc` y workflow de GitHub Actions.
 - **Fase 1:** primer programa en Go que convierte datos reales (CEDE /
   Registraduría) en JSON. Ampliar el esquema (participación, total nacional

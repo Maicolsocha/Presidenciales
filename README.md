@@ -30,11 +30,12 @@ src/
 │   └── geo.ts                ← carga del GeoJSON
 ├── components/
 │   ├── MapaColombia.astro    ← mapa SVG coroplético (sin JS en el navegador)
-│   ├── BarrasResultado.astro ← barras por candidato
+│   ├── PaginaEleccion.astro ← edición de La Urna
+│   ├── ResultadosNacionales.astro ← retratos, porcentajes y votos
 │   └── TablaTerritorios.astro← tabla desplegable por departamento
 ├── layouts/Base.astro        ← <head>, encabezado y pie comunes
 └── pages/
-    ├── index.astro           ← línea de tiempo con todas las elecciones
+    ├── index.astro           ← última elección y hemeroteca
     └── elecciones/[anio].astro ← una página por elección (ruta dinámica)
 scripts/preparar-geo.mjs      ← limpia GeoJSON del DANE para usarlo aquí
 ```

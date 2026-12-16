@@ -1,6 +1,6 @@
 ---
-// Plantilla común a todas las páginas: <head>, encabezado y pie.
-// Las páginas ponen su contenido donde está <slot />.
+import '@fontsource/unifrakturmaguntia/latin.css';
+import '@fontsource/playfair-display/latin-900.css';
 import '../styles/global.css';
 
 interface Props {
@@ -9,48 +9,70 @@ interface Props {
 }
 const { titulo, descripcion = 'Resultados de las elecciones presidenciales de Colombia a través del tiempo.' } = Astro.props;
 ---
-
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={descripcion} />
-    <title>{titulo} · Elecciones presidenciales de Colombia</title>
+    <title>{titulo} · La Urna</title>
   </head>
   <body>
     <header>
-      <a href="/" class="marca">Elecciones presidenciales de Colombia</a>
+      <nav aria-label="Secciones">
+        <a href="#hemeroteca">Hemeroteca</a>
+        <a href="#resultados">Resultados</a>
+      </nav>
+      <a class="marca" href="/">La Urna</a>
+      <nav aria-label="Consulta">
+        <a href="#mapa">Mapa</a>
+        <a class="sello" href="#tabla">Ver tabla</a>
+      </nav>
     </header>
-    <main>
-      <slot />
-    </main>
-    <footer>
-      Datos: Registraduría Nacional del Estado Civil. Geometrías: DANE, Marco Geoestadístico Nacional.
-    </footer>
+    <p class="lema">Historia de las elecciones presidenciales de Colombia</p>
+    <main><slot /></main>
+    <footer>La Urna · Geometrías del DANE, Marco Geoestadístico Nacional 2018</footer>
   </body>
 </html>
 
 <style>
-  header,
-  main,
-  footer {
-    max-width: var(--ancho);
-    margin: 0 auto;
-    padding: 1rem 1.25rem;
+  header, nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
-  header {
-    border-bottom: 1px solid var(--borde);
+  nav {
+    width: 32%;
+    justify-content: flex-start;
+    gap: 2vw;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: clamp(.85rem, 1.2vw, 1.15rem);
   }
+  nav:last-child { justify-content: flex-end; }
   .marca {
-    font-weight: 700;
-    text-decoration: none;
-    color: var(--texto);
+    font: clamp(3rem, 6vw, 6rem)/1 'UnifrakturMaguntia', serif;
+    padding-top: .18em;
+  }
+  .lema {
+    text-align: center;
+    border-block: 3px double;
+    padding: .35em;
+    margin: 0;
+    letter-spacing: .18em;
+    font-size: clamp(.65rem, 1vw, 1rem);
+    text-transform: uppercase;
+    font-weight: bold;
   }
   footer {
-    font-size: 0.8rem;
-    color: var(--texto-suave);
-    border-top: 1px solid var(--borde);
-    margin-top: 3rem;
+    text-align: center;
+    padding: 1rem;
+    border-top: 3px double;
+  }
+  @media (max-width: 760px) {
+    header { flex-wrap: wrap; }
+    .marca { order: -1; width: 100%; text-align: center; }
+    nav { width: auto; font-size: clamp(.67rem, 2.8vw, .9rem); margin-block: .65rem; }
+    .lema { letter-spacing: .08em; }
   }
 </style>

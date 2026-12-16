@@ -10,6 +10,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/unifrakturmaguntia": "^5.3.1",
     "astro": "^7.4.14",
     "d3-geo": "^3.1.2"
   },
