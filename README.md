@@ -87,7 +87,7 @@ scripts/preparar-geo.mjs      ← limpia GeoJSON del DANE para usarlo aquí
 
 ## Siguientes pasos
 
-- Reemplazar los JSON de ejemplo por datos oficiales (otro hilo está buscando las fuentes).
+- Reemplazar los JSON de ejemplo por datos oficiales (fuentes y hoja de ruta en [`AGENTS.md`](AGENTS.md)).
 - Mapa por municipio: descargar el MGN de municipios del DANE, pasarlo por
   `scripts/preparar-geo.mjs` (campos `MPIO_CDPMP` y `MPIO_CNMBR`) y usar
   el mismo `MapaColombia` con `vuelta.municipios`.
