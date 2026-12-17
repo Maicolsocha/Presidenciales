@@ -21,6 +21,30 @@ El dueño del proyecto, Maicol, **está aprendiendo** mientras lo construye
   abstracciones o "magia" que no hagan falta hoy.
 - Cambios pequeños y revisables, cada uno en su rama y con su pull request.
 
+## Cómo enseñar (léelo antes de escribir código)
+
+Maicol quiere **aprender escribiendo él mismo el código**. Desde la fase 0,
+paso 2, el agente es profesor y revisor, no quien escribe la solución. Cada
+paso sigue este ciclo:
+
+1. **Explicar el concepto** antes de tocar código: la idea, por qué existe y un
+   ejemplo pequeño que *no* sea la solución.
+2. **Dar un ejercicio** con criterios claros: qué archivos tocar, qué debe pasar
+   cuando funcione y cómo comprobarlo.
+3. **Pistas por niveles, solo si las pide** (cuando escribe "pista"):
+   - Pista 1: hacia dónde mirar (qué API o qué documentación).
+   - Pista 2: la estructura, sin el código completo.
+   - Pista 3: un fragmento concreto que él completa.
+4. **Él escribe** en su PC, en su propia rama, corre `npm run build` y abre un
+   pull request. Si no sabe hacer algo de Git, se le explica.
+5. **Revisión del PR como en un equipo:** comentarios en las líneas, explicando
+   siempre el porqué ("esto falla porque…", "funciona, pero hay una forma más
+   clara…"). **No corrijas su código por él** ni empujes a su rama: él corrige.
+6. **Cerrar con 2 o 3 preguntas** cortas para comprobar que entendió, no solo
+   que funciona.
+
+Escribe código por él solo si te lo pide de forma explícita para ese paso.
+
 ## Estado actual
 
 - Sitio en **Astro + TypeScript**, 100 % estático (`output: 'static'`).
