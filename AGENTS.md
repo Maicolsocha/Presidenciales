@@ -33,7 +33,11 @@ El dueño del proyecto, Maicol, **está aprendiendo** mientras lo construye
   interfaz. Los nombres de candidatos son ficticios ("Candidato D"). No los
   presentes como reales ni inventes datos "reales".
 - Las geometrías de los departamentos **sí son reales** (DANE, MGN 2018).
-- Todavía **no** hay Tailwind, modo oscuro, i18n, pruebas, backend en Go ni
+- **Tailwind v4** está instalado (fase 0, paso 1) con los tokens de color en
+  `@theme` de `src/styles/global.css`, sus valores oscuros bajo `.dark`, y
+  **sin el preflight** para no romper el diseño actual. Los componentes usan
+  `var(--color-tinta)`, `var(--color-fondo)`, etc.; no inventes colores sueltos.
+- Todavía **no** hay botón de modo oscuro, i18n, pruebas, backend en Go ni
   despliegue. Están planeados (ver "Hoja de ruta").
 
 ## Cómo correrlo

@@ -48,7 +48,7 @@ const { filas, numero } = Astro.props;
     overflow-x: auto;
     max-height: 60vh;
   }
-  th { position: sticky; top: 0; background: var(--texto); color: var(--fondo); }
+  th { position: sticky; top: 0; background: var(--color-tinta); color: var(--color-fondo); }
   table {
     width: 100%;
     border-collapse: collapse;
@@ -58,7 +58,7 @@ const { filas, numero } = Astro.props;
   td {
     text-align: left;
     padding: 0.4rem 0.6rem;
-    border-bottom: 1px solid var(--borde);
+    border-bottom: 1px solid var(--color-borde);
   }
   td:nth-child(n + 3),
   th:nth-child(n + 3) {
