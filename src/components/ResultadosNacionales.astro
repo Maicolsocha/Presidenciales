@@ -46,7 +46,7 @@ const retratos = new Set(['candidata-a', 'candidato-b', 'candidata-c', 'candidat
     align-items: center;
     gap: 2cqw;
     padding: 1.6cqw 0;
-    border-top: 1px solid var(--borde);
+    border-top: 1px solid var(--color-borde);
   }
   img {
     width: 19%;
@@ -54,7 +54,7 @@ const retratos = new Set(['candidata-a', 'candidato-b', 'candidata-c', 'candidat
     mix-blend-mode: multiply;
   }
   h3 {
-    font: 900 5.2cqw/1.15 var(--titular);
+    font: 900 5.2cqw/1.15 var(--font-titular);
     letter-spacing: -.035em;
   }
   small, em {
@@ -62,13 +62,13 @@ const retratos = new Set(['candidata-a', 'candidato-b', 'candidata-c', 'candidat
     margin-top: .2em;
     font-size: max(.78rem, 3cqw);
   }
-  small { color: var(--texto-suave); }
+  small { color: var(--color-tinta-suave); }
   strong {
     margin-left: auto;
     white-space: nowrap;
     font-size: 10cqw;
     letter-spacing: -.055em;
-    color: color-mix(in srgb, var(--partido, var(--texto)) 76%, black);
+    color: color-mix(in srgb, var(--partido, var(--color-tinta)) 76%, black);
   }
   .blanco {
     padding-left: 21%;
