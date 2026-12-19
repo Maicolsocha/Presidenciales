@@ -79,7 +79,7 @@ const { vueltas } = eleccion;
 
 <style>
   h1 {
-    font: 900 min(12.1vw, 11.58rem)/1.13 var(--titular);
+    font: 900 min(12.1vw, 11.58rem)/1.13 var(--font-titular);
     text-align: center;
     letter-spacing: -.05em;
     padding-bottom: .1em;
@@ -140,7 +140,7 @@ const { vueltas } = eleccion;
     font-size: max(.95rem, 3.8cqw);
     font-weight: bold;
   }
-  .acciones .sello { background: var(--texto); }
+  .acciones .sello { background: var(--color-tinta); }
   #hemeroteca {
     border-block: 4px double;
     justify-content: center;
@@ -153,10 +153,10 @@ const { vueltas } = eleccion;
     font-weight: bold;
     padding: .1em .55em;
   }
-  [aria-current] { background: var(--acento); color: var(--fondo); }
+  [aria-current] { background: var(--color-acento); color: var(--color-fondo); }
   .territorios { padding: 2rem 0; border-bottom: 3px double; }
   .territorios > div { min-width: 0; }
-  .territorios h2 { font: 900 clamp(2rem, 4vw, 4rem)/1.2 var(--titular); }
+  .territorios h2 { font: 900 clamp(2rem, 4vw, 4rem)/1.2 var(--font-titular); }
   .territorios p, .fuente { margin: 1rem 0; font-style: italic; }
   @media (max-width: 760px) {
     .portada, .territorios { grid-template-columns: 100%; gap: 1rem; }
