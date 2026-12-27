@@ -1,7 +1,7 @@
 // Colecciones de contenido de Astro.
 // Cada archivo JSON en src/data/elecciones/ es UNA elección (un año).
 // El esquema (zod) valida los datos al compilar: si un JSON tiene un error
-// (por ejemplo, un voto escrito como texto), `npm run build` falla con un
+// (por ejemplo, un voto escrito como texto), `pnpm run build` falla con un
 // mensaje claro, en vez de mostrar una página rota.
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';

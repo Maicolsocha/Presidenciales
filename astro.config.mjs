@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://docs.astro.build/es/reference/configuration-reference/
 export default defineConfig({
-  // Sitio 100 % estático: `npm run build` genera HTML en dist/,
+  // Sitio 100 % estático: `pnpm run build` genera HTML en dist/,
   // que publicaremos en Cloudflare Workers como archivos estáticos.
   output: 'static',
 
