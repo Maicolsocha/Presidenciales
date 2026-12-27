@@ -10,10 +10,10 @@ departamento (y, más adelante, por municipio).
 ## Cómo correrlo
 
 ```bash
-npm install
-npm run dev       # servidor de desarrollo en http://localhost:4321
-npm run build     # revisa tipos (astro check) y genera el sitio en dist/
-npm run preview   # sirve dist/ para verlo como quedará publicado
+pnpm install
+pnpm run dev       # servidor de desarrollo en http://localhost:4321
+pnpm run build     # revisa tipos (astro check) y genera el sitio en dist/
+pnpm run preview   # sirve dist/ para verlo como quedará publicado
 ```
 
 ## Estructura

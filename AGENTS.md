@@ -35,7 +35,7 @@ paso sigue este ciclo:
    - Pista 1: hacia dónde mirar (qué API o qué documentación).
    - Pista 2: la estructura, sin el código completo.
    - Pista 3: un fragmento concreto que él completa.
-4. **Él escribe** en su PC, en su propia rama, corre `npm run build` y abre un
+4. **Él escribe** en su PC, en su propia rama, corre `pnpm run build` y abre un
    pull request. Si no sabe hacer algo de Git, se le explica.
 5. **Revisión del PR como en un equipo:** comentarios en las líneas, explicando
    siempre el porqué ("esto falla porque…", "funciona, pero hay una forma más
@@ -69,13 +69,13 @@ Escribe código por él solo si te lo pide de forma explícita para ese paso.
 Requiere Node 22 o más reciente.
 
 ```bash
-npm install
-npm run dev       # servidor de desarrollo en http://localhost:4321
-npm run build     # astro check (tipos) + astro build → dist/
-npm run preview   # sirve dist/ como quedará publicado
+pnpm install
+pnpm run dev       # servidor de desarrollo en http://localhost:4321
+pnpm run build     # astro check (tipos) + astro build → dist/
+pnpm run preview   # sirve dist/ como quedará publicado
 ```
 
-`npm run build` es la verificación principal: corre `astro check` y valida
+`pnpm run build` es la verificación principal: corre `astro check` y valida
 todos los JSON contra el esquema zod. **Debe pasar antes de abrir un PR.**
 
 ## Estructura
