@@ -38,6 +38,8 @@
   --color-acento: #931e17;      /* rojo de los sellos y la página activa */
   --color-foco: #13589c;        /* contorno del foco del teclado */
   --color-sin-datos: #d9d9d9;   /* territorios sin resultados en el mapa */
+  --color-realce: #ff5e00;      /* fondo de las etiquetas llamativas */
+  --color-papel: #faecd4;       /* papel de los grabados: igual en los dos modos */
 
   --font-titular: 'Playfair Display', Georgia, serif;
   --font-cuerpo: Georgia, 'Times New Roman', serif;
@@ -56,6 +58,22 @@
   --color-acento: #e0574c;
   --color-foco: #7ab3ec;
   --color-sin-datos: #4a413a;
+  --color-realce: #1900ff;
+}
+
+/*
+ * Ajustes del tema que no son colores de la paleta. Van en `html` y no en
+ * `:root` porque `:root` pesa lo mismo que `.dark` y, al estar después, le ganaría.
+ */
+html {
+  color-scheme: light;     /* barras de desplazamiento y controles del navegador */
+  --mezcla-grano: multiply; /* el grano oscurece el papel claro */
+  --mezcla-cifra: black;    /* oscurece el color del partido para que se lea */
+}
+html.dark {
+  color-scheme: dark;
+  --mezcla-grano: screen;   /* sobre fondo oscuro el grano tiene que aclarar */
+  --mezcla-cifra: white;
 }
 
 :root {
@@ -80,7 +98,7 @@ body::after {
   pointer-events: none;
   z-index: 2;
   opacity: .14;
-  mix-blend-mode: multiply;
+  mix-blend-mode: var(--mezcla-grano);
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' width='170' height='170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='papel'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23papel)' opacity='1' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
 }
 

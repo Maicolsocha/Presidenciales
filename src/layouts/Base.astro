@@ -2,6 +2,7 @@
 import '@fontsource/unifrakturmaguntia/latin.css';
 import '@fontsource/playfair-display/latin-900.css';
 import '../styles/global.css';
+import SelectorTema from '../components/SelectorTema.astro';
 
 interface Props {
   titulo: string;
@@ -16,6 +17,34 @@ const { titulo, descripcion = 'Resultados de las elecciones presidenciales de Co
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={descripcion} />
     <title>{titulo} · La Urna</title>
+    {/*
+      Script anti-parpadeo: decide el tema ANTES de que se dibuje la página.
+      `is:inline` le pide a Astro dejarlo aquí tal cual; un <script> normal se
+      ejecuta al final y se vería un destello blanco en modo oscuro.
+    */}
+    <script is:inline>
+      {
+        const html = document.documentElement;
+        const sistemaOscuro = matchMedia('(prefers-color-scheme: dark)');
+
+        const aplicar = () => {
+          const { tema } = html.dataset;
+          html.classList.toggle('dark', tema === 'oscuro' || (tema === 'sistema' && sistemaOscuro.matches));
+        };
+        const cargar = () => {
+          // Algunos navegadores bloquean localStorage: en ese caso seguimos al sistema.
+          let guardado = null;
+          try { guardado = localStorage.getItem('tema'); } catch {}
+          html.dataset.tema = guardado === 'claro' || guardado === 'oscuro' ? guardado : 'sistema';
+          aplicar();
+        };
+
+        cargar();
+        sistemaOscuro.addEventListener('change', aplicar); // el sistema cambió de tema
+        addEventListener('cambio-tema', aplicar);          // lo avisa SelectorTema.astro
+        addEventListener('pageshow', cargar);              // se volvió con el botón "atrás"
+      }
+    </script>
   </head>
   <body>
     <header>
@@ -30,6 +59,7 @@ const { titulo, descripcion = 'Resultados de las elecciones presidenciales de Co
       </nav>
     </header>
     <p class="lema">Historia de las elecciones presidenciales de Colombia</p>
+    <SelectorTema />
     <main><slot /></main>
     <footer>La Urna · Geometrías del DANE, Marco Geoestadístico Nacional 2018</footer>
   </body>
