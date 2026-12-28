@@ -15,7 +15,9 @@ const retratos = new Set(['candidata-a', 'candidato-b', 'candidata-c', 'candidat
   {resultados.map(({ candidato, votos, porcentaje }) => (
     <li style={{ '--partido': candidato.color }}>
       {esEjemplo && retratos.has(candidato.id) && (
-        <img src={`/imagenes/${candidato.id}.webp`} alt="" width="320" height="320" />
+        <span class="retrato">
+          <img src={`/imagenes/${candidato.id}.webp`} alt="" width="320" height="320" />
+        </span>
       )}
       <div>
         <h3>{candidato.nombre}</h3>
@@ -48,8 +50,15 @@ const retratos = new Set(['candidata-a', 'candidato-b', 'candidata-c', 'candidat
     padding: 1.6cqw 0;
     border-top: 1px solid var(--color-borde);
   }
-  img {
+  /* El retrato lleva su propio papel: así `multiply` funciona también en modo oscuro. */
+  .retrato {
     width: 19%;
+    background: var(--color-papel);
+    isolation: isolate;
+  }
+  img {
+    display: block;
+    width: 100%;
     height: auto;
     mix-blend-mode: multiply;
   }
@@ -68,7 +77,7 @@ const retratos = new Set(['candidata-a', 'candidato-b', 'candidata-c', 'candidat
     white-space: nowrap;
     font-size: 10cqw;
     letter-spacing: -.055em;
-    color: color-mix(in srgb, var(--partido, var(--color-tinta)) 76%, black);
+    color: color-mix(in srgb, var(--partido, var(--color-tinta)) 76%, var(--mezcla-cifra));
   }
   .blanco {
     padding-left: 21%;

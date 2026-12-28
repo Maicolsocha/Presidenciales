@@ -23,27 +23,21 @@ El dueño del proyecto, Maicol, **está aprendiendo** mientras lo construye
 
 ## Cómo enseñar (léelo antes de escribir código)
 
-Maicol quiere **aprender escribiendo él mismo el código**. Desde la fase 0,
-paso 2, el agente es profesor y revisor, no quien escribe la solución. Cada
-paso sigue este ciclo:
+Maicol quiere **avanzar rápido para tener proyectos que mostrar** y, a la vez,
+entender cómo funcionan y cómo se hicieron. El agente escribe el código y
+Maicol debe poder explicarlo. Cada paso sigue este ciclo:
 
-1. **Explicar el concepto** antes de tocar código: la idea, por qué existe y un
-   ejemplo pequeño que *no* sea la solución.
-2. **Dar un ejercicio** con criterios claros: qué archivos tocar, qué debe pasar
-   cuando funcione y cómo comprobarlo.
-3. **Pistas por niveles, solo si las pide** (cuando escribe "pista"):
-   - Pista 1: hacia dónde mirar (qué API o qué documentación).
-   - Pista 2: la estructura, sin el código completo.
-   - Pista 3: un fragmento concreto que él completa.
-4. **Él escribe** en su PC, en su propia rama, corre `pnpm run build` y abre un
-   pull request. Si no sabe hacer algo de Git, se le explica.
-5. **Revisión del PR como en un equipo:** comentarios en las líneas, explicando
-   siempre el porqué ("esto falla porque…", "funciona, pero hay una forma más
-   clara…"). **No corrijas su código por él** ni empujes a su rama: él corrige.
-6. **Cerrar con 2 o 3 preguntas** cortas para comprobar que entendió, no solo
-   que funciona.
+1. **Construir el paso completo** en una rama, con comentarios que expliquen el
+   porqué, y comprobar que `pnpm run build` pasa.
+2. **Abrir un pull request** que se pueda revisar de una sentada.
+3. **Explicar cada pieza** en español sencillo: qué hace, por qué se hizo así y
+   en qué archivo está, de forma que él pueda contarlo al mostrar el proyecto.
+   No des por sabido un concepto que no se le haya explicado.
+4. **Él revisa, pregunta y fusiona.** Nada llega a `main` sin su aprobación.
 
-Escribe código por él solo si te lo pide de forma explícita para ese paso.
+Los ejercicios son opcionales: propónlos solo si los pide. Si dice que quiere
+escribir una parte él mismo, explícale el concepto, dale pistas y revisa su
+código sin corregirlo por él.
 
 ## Estado actual
 
@@ -61,7 +55,11 @@ Escribe código por él solo si te lo pide de forma explícita para ese paso.
   `@theme` de `src/styles/global.css`, sus valores oscuros bajo `.dark`, y
   **sin el preflight** para no romper el diseño actual. Los componentes usan
   `var(--color-tinta)`, `var(--color-fondo)`, etc.; no inventes colores sueltos.
-- Todavía **no** hay botón de modo oscuro, i18n, pruebas, backend en Go ni
+- **Modo oscuro** (fase 0, paso 2): `SelectorTema.astro` guarda la elección
+  (`claro`, `oscuro` o `sistema`) en `localStorage`, y el script en el `<head>`
+  de `Base.astro` pone o quita `.dark` en `<html>` antes de dibujar la página.
+  Los grabados llevan su propio fondo `--color-papel` en los dos modos.
+- Todavía **no** hay i18n, pruebas, backend en Go ni
   despliegue. Están planeados (ver "Hoja de ruta").
 
 ## Cómo correrlo
@@ -94,6 +92,7 @@ src/
 │   ├── MapaColombia.astro     ← mapa SVG coroplético hecho al compilar (d3-geo)
 │   ├── PaginaEleccion.astro   ← portada compartida por el inicio y el archivo
 │   ├── ResultadosNacionales.astro
+│   ├── SelectorTema.astro     ← botón sistema / claro / oscuro
 │   └── TablaTerritorios.astro
 ├── layouts/Base.astro         ← <head>, encabezado y pie
 ├── pages/
@@ -178,7 +177,7 @@ crees que una debe cambiar, propónlo y explica por qué.
 | Mapas | SVG dibujado al compilar con `d3-geo`, sin mapa base. Mapa actual del DANE + tabla de equivalencias (`src/data/geo/equivalencias.json`) para territorios que cambiaron (ej. Caldas, que en los años sesenta se dividió en Caldas, Risaralda y Quindío). |
 | Color del mapa | Color = ganador del territorio; intensidad = margen de victoria. Los colores de partidos son datos, no clases de Tailwind. |
 | Estilos | Tailwind v4 con `@tailwindcss/vite` (`npx astro add tailwind`). Sin `tailwind.config.js`: tokens en `@theme` dentro de `global.css`. |
-| Modo oscuro | Desde el inicio. Tokens semánticos (`fondo`, `tinta`, `tinta-suave`, `borde`, `sin-datos`) que cambian de valor bajo `.dark`; `dark:` solo para excepciones. Botón sistema/claro/oscuro con `localStorage` y script anti-parpadeo en el `<head>`. |
+| Modo oscuro | Desde el inicio. Tokens semánticos (`fondo`, `tinta`, `tinta-suave`, `borde`, `sin-datos`, `realce`) que cambian de valor bajo `.dark`; `dark:` solo para excepciones. Botón sistema/claro/oscuro con `localStorage` y script anti-parpadeo en el `<head>`. |
 | Idiomas | Solo **español** (sin prefijo, idioma por defecto) e **inglés** (`/en/`). i18n nativo de Astro. Textos de interfaz en `src/i18n/es.ts` y `en.ts`; `en` debe tener exactamente las mismas claves (`satisfies`). Nombres de candidatos y lugares no se traducen. |
 | Rutas | Las URLs en inglés se traducen: `/elecciones/2022/antioquia/` ↔ `/en/elections/2022/antioquia/`. Una única tabla de rutas en `src/i18n/rutas.ts`; ninguna URL se escribe a mano. Slugs en la URL, código DANE por dentro. |
 | Vueltas | Cada vuelta es un objeto dentro de la elección. En la página, la segunda vuelta va primero, con anclas `#vuelta-1` y `#vuelta-2`. |

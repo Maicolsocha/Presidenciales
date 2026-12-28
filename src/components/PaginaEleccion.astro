@@ -26,7 +26,7 @@ const { vueltas } = eleccion;
         // Una ventaja de 40 puntos alcanza el tono pleno sin ocultar las victorias estrechas.
         intensidad: .35 + .65 * Math.min(1, margen / 40),
         etiqueta: `${t.nombre}: ${g.candidato.nombre} (${formatoPorcentaje(g.porcentaje)})`,
-      } : { color: '#d9d9d9', etiqueta: `${t.nombre}: ${empate ? 'Empate' : 'Sin datos'}` },
+      } : { color: 'var(--color-sin-datos)', etiqueta: `${t.nombre}: ${empate ? 'Empate' : 'Sin datos'}` },
     ]));
     return (
       <section id={`vuelta-${vuelta.numero}`}>
@@ -95,7 +95,9 @@ const { vueltas } = eleccion;
     position: relative;
     container-type: inline-size;
     min-height: min(35vw, 34rem);
-    mix-blend-mode: multiply;
+    /* El grabado lleva su propio papel: así `multiply` funciona también en modo oscuro. */
+    background: var(--color-papel);
+    isolation: isolate;
   }
   .grabado img {
     position: absolute;
@@ -103,6 +105,7 @@ const { vueltas } = eleccion;
     height: 100%;
     object-fit: cover;
     object-position: center 38%;
+    mix-blend-mode: multiply;
   }
   .grabado span {
     position: absolute;
@@ -132,7 +135,7 @@ const { vueltas } = eleccion;
     font-size: 1em;
   }
   .rubrica { font-size: 3.6cqw; padding: 1.5cqw 0; }
-  .rubrica em { background: #eec2a6; padding: 0 .4em; }
+  .rubrica em { background: var(--color-realce); padding: 0 .4em; }
   .acciones {
     justify-content: center;
     gap: 6cqw;

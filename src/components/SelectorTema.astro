@@ -1,0 +1,86 @@
+---
+// Selector de tema: sistema, claro u oscuro.
+// Son <input type="radio"> nativos: el navegador ya sabe que solo uno puede
+// estar elegido y permite cambiar con las flechas del teclado.
+const temas = [
+  { valor: 'sistema', texto: 'Sistema' },
+  { valor: 'claro', texto: 'Claro' },
+  { valor: 'oscuro', texto: 'Oscuro' },
+];
+---
+
+{/* Empieza oculto: sin JavaScript no podría cambiar nada. */}
+<fieldset id="selector-tema" hidden>
+  <legend>Tema</legend>
+  {temas.map(({ valor, texto }) => (
+    <label>
+      <input type="radio" name="tema" value={valor} autocomplete="off" />
+      <span>{texto}</span>
+    </label>
+  ))}
+</fieldset>
+
+<script>
+  const html = document.documentElement;
+  const selector = document.querySelector<HTMLFieldSetElement>('#selector-tema')!;
+
+  // El script del <head> ya dejó el tema actual en <html data-tema="…">.
+  const marcarActual = () => {
+    const actual = selector.querySelector<HTMLInputElement>(`[value="${html.dataset.tema}"]`);
+    if (actual) actual.checked = true;
+  };
+
+  selector.addEventListener('change', (evento) => {
+    const tema = (evento.target as HTMLInputElement).value;
+    html.dataset.tema = tema;
+    // Si el navegador bloquea localStorage, el tema cambia igual pero no se recuerda.
+    try { localStorage.setItem('tema', tema); } catch {}
+    dispatchEvent(new Event('cambio-tema'));
+  });
+
+  marcarActual();
+  addEventListener('pageshow', marcarActual);
+  selector.hidden = false;
+</script>
+
+<style>
+  fieldset {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: .25rem;
+    margin: 0;
+    padding: .5rem 0 0;
+    border: 0;
+    font-size: .85rem;
+  }
+  /* `display: flex` le ganaría al atributo `hidden`, así que lo respetamos aquí. */
+  fieldset[hidden] { display: none; }
+  legend {
+    float: left; /* deja el texto en la misma línea que las opciones */
+    padding: 0;
+    margin-right: .35rem;
+    font-weight: bold;
+  }
+  label { position: relative; cursor: pointer; }
+  /* El radio sigue ahí para el teclado y los lectores de pantalla, pero no se ve. */
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  span {
+    display: block;
+    padding: .3em .7em;
+    border: 1px solid var(--color-borde);
+  }
+  input:checked + span {
+    background: var(--color-tinta);
+    color: var(--color-fondo);
+    border-color: var(--color-tinta);
+    font-weight: bold;
+  }
+  input:focus-visible + span { outline: 3px solid var(--color-foco); outline-offset: 2px; }
+</style>

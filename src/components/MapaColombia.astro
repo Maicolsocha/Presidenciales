@@ -43,7 +43,7 @@ const proyeccionRecuadro = geoMercator().fitExtent(
 );
 const caminoRecuadro = geoPath(proyeccionRecuadro);
 
-const SIN_DATOS: EstiloTerritorio = { color: '#d9d9d9', intensidad: 1, etiqueta: 'Sin datos' };
+const SIN_DATOS: EstiloTerritorio = { color: 'var(--color-sin-datos)', intensidad: 1, etiqueta: 'Sin datos' };
 
 const territorios = [
   ...principales.map((f) => ({ f, d: camino(f) })),
@@ -78,18 +78,18 @@ const territorios = [
     max-height: 80vh;
   }
   path {
-    stroke: #fff;
+    stroke: var(--color-fondo);
     stroke-width: 0.8;
     transition: fill-opacity 0.15s;
   }
   path:hover {
-    stroke: #111;
+    stroke: var(--color-tinta);
     stroke-width: 1.5;
     fill-opacity: 1;
   }
   .recuadro {
     fill: none;
-    stroke: #bbb;
+    stroke: var(--color-borde);
     stroke-dasharray: 3 3;
   }
   figcaption {
